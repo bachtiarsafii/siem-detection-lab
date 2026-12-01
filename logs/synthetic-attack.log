@@ -21,13 +21,13 @@ Sep 14 02:12:38 lab-web sshd[2105]: Failed password for root from 203.0.113.50 p
 Sep 14 02:13:20 lab-web sshd[2106]: Accepted password for root from 203.0.113.50 port 51150 ssh2
 Sep 14 02:14:02 lab-web useradd[2210]: new user: name=backupsvc, UID=1001, GID=1001, home=/home/backupsvc, shell=/bin/bash
 Sep 14 02:14:48 lab-web usermod[2231]: add 'backupsvc' to group 'sudo'
-Sep 14 02:15:10 lab-web fortigate: date=2026-09-14 time=02:15:10 srcip=203.0.113.50 dstip=192.0.2.10 action=deny policyid=4 service=ssh
-Sep 14 02:15:12 lab-web fortigate: date=2026-09-14 time=02:15:12 srcip=203.0.113.50 dstip=192.0.2.10 action=deny policyid=4 service=ssh
-Sep 14 02:15:14 lab-web fortigate: date=2026-09-14 time=02:15:14 srcip=203.0.113.50 dstip=192.0.2.10 action=deny policyid=4 service=ssh
-Sep 14 02:15:16 lab-web fortigate: date=2026-09-14 time=02:15:16 srcip=203.0.113.50 dstip=192.0.2.10 action=deny policyid=4 service=ssh
-Sep 14 02:15:18 lab-web fortigate: date=2026-09-14 time=02:15:18 srcip=203.0.113.50 dstip=192.0.2.10 action=deny policyid=4 service=ssh
-Sep 14 02:15:20 lab-web fortigate: date=2026-09-14 time=02:15:20 srcip=203.0.113.50 dstip=192.0.2.10 action=deny policyid=4 service=ssh
-Sep 14 02:15:22 lab-web fortigate: date=2026-09-14 time=02:15:22 srcip=203.0.113.50 dstip=192.0.2.10 action=deny policyid=4 service=ssh
-Sep 14 02:15:24 lab-web fortigate: date=2026-09-14 time=02:15:24 srcip=203.0.113.50 dstip=192.0.2.10 action=deny policyid=4 service=ssh
-Sep 14 02:15:26 lab-web fortigate: date=2026-09-14 time=02:15:26 srcip=203.0.113.50 dstip=192.0.2.10 action=deny policyid=4 service=ssh
-Sep 14 02:15:28 lab-web fortigate: date=2026-09-14 time=02:15:28 srcip=203.0.113.50 dstip=192.0.2.10 action=deny policyid=4 service=ssh
+Sep 14 02:15:10 lab-web date=2026-09-14 time=02:15:10 logid=0000000013 type=traffic subtype=forward level=notice vd=root srcip=203.0.113.50 dstip=192.0.2.10 action=deny policyid=4 service=ssh
+Sep 14 02:15:12 lab-web date=2026-09-14 time=02:15:12 logid=0000000013 type=traffic subtype=forward level=notice vd=root srcip=203.0.113.50 dstip=192.0.2.10 action=deny policyid=4 service=ssh
+Sep 14 02:15:14 lab-web date=2026-09-14 time=02:15:14 logid=0000000013 type=traffic subtype=forward level=notice vd=root srcip=203.0.113.50 dstip=192.0.2.10 action=deny policyid=4 service=ssh
+Sep 14 02:15:16 lab-web date=2026-09-14 time=02:15:16 logid=0000000013 type=traffic subtype=forward level=notice vd=root srcip=203.0.113.50 dstip=192.0.2.10 action=deny policyid=4 service=ssh
+Sep 14 02:15:18 lab-web date=2026-09-14 time=02:15:18 logid=0000000013 type=traffic subtype=forward level=notice vd=root srcip=203.0.113.50 dstip=192.0.2.10 action=deny policyid=4 service=ssh
+Sep 14 02:15:20 lab-web date=2026-09-14 time=02:15:20 logid=0000000013 type=traffic subtype=forward level=notice vd=root srcip=203.0.113.50 dstip=192.0.2.10 action=deny policyid=4 service=ssh
+Sep 14 02:15:22 lab-web date=2026-09-14 time=02:15:22 logid=0000000013 type=traffic subtype=forward level=notice vd=root srcip=203.0.113.50 dstip=192.0.2.10 action=deny policyid=4 service=ssh
+Sep 14 02:15:24 lab-web date=2026-09-14 time=02:15:24 logid=0000000013 type=traffic subtype=forward level=notice vd=root srcip=203.0.113.50 dstip=192.0.2.10 action=deny policyid=4 service=ssh
+Sep 14 02:15:26 lab-web date=2026-09-14 time=02:15:26 logid=0000000013 type=traffic subtype=forward level=notice vd=root srcip=203.0.113.50 dstip=192.0.2.10 action=deny policyid=4 service=ssh
+Sep 14 02:15:28 lab-web date=2026-09-14 time=02:15:28 logid=0000000013 type=traffic subtype=forward level=notice vd=root srcip=203.0.113.50 dstip=192.0.2.10 action=deny policyid=4 service=ssh

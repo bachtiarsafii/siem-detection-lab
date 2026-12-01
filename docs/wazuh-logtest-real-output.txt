@@ -1,0 +1,682 @@
+wazuh-logtest — REAL RUN (observed output, not simulated)
+Date (UTC): 2026-12-01 18:47 UTC
+Wazuh version: 4.14.11 (wazuh-manager, manager only; no indexer/dashboard)
+Rules file: rules/wazuh-rules.xml (repo rules 100100-100104, at their repo levels 10/13/8/9/10)
+Log file: logs/synthetic-attack.log, the 21 log lines (the 12 '#' comment header lines are documentation, not log events, and were NOT fed)
+Log: SYNTHETIC lab data — attacker 203.0.113.50, host lab-web, 14 Sep 2026
+Command: grep -v '^#' logs/synthetic-attack.log | /var/ossec/bin/wazuh-logtest  (single session, 21 lines in order)
+How to reproduce: install wazuh-manager 4.14.11, copy rules/wazuh-rules.xml to /var/ossec/etc/rules/local_rules.xml, start wazuh-analysisd, run wazuh-logtest and paste the 21 log lines (skip the '#' comment header).
+Note: wazuh-logtest displays ONE rule per event (the rule it reports). A custom rule can be working and still not be the one displayed when a stock rule also matches. See docs/validation.md for the per-rule verdicts.
+Result of this run: 3 of 5 custom rules display (100101, 100103, 100104). 100100 is shadowed by stock 5763 (same level 10) and 100102 by stock 5902 (same level 8); both have working logic verified in level-16 diagnostic runs (see validation.md).
+======================================================================
+
+Starting wazuh-logtest v4.14.11
+Type one log per line
+
+
+** Wazuh-Logtest: WARNING: Mitre Technique ID 'T1110.001' not found in database.
+** Wazuh-Logtest: WARNING: Mitre Technique ID 'T1021.004' not found in database.
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Sep 14 02:11:07 lab-web sshd[2105]: Failed password for root from 203.0.113.50 port 51141 ssh2'
+	timestamp: 'Sep 14 02:11:07'
+	hostname: 'lab-web'
+	program_name: 'sshd'
+
+**Phase 2: Completed decoding.
+	name: 'sshd'
+	parent: 'sshd'
+	dstuser: 'root'
+	srcip: '203.0.113.50'
+	srcport: '51141'
+
+**Phase 3: Completed filtering (rules).
+	id: '5760'
+	level: '5'
+	description: 'sshd: authentication failed.'
+	groups: '['syslog', 'sshd', 'authentication_failed']'
+	firedtimes: '1'
+	gdpr: '['IV_35.7.d', 'IV_32.2']'
+	gpg13: '['7.1']'
+	hipaa: '['164.312.b']'
+	mail: 'False'
+	nist_800_53: '['AU.14', 'AC.7']'
+	pci_dss: '['10.2.4', '10.2.5']'
+	tsc: '['CC6.1', 'CC6.8', 'CC7.2', 'CC7.3']'
+**Alert to be generated.
+
+
+** Wazuh-Logtest: WARNING: Mitre Technique ID 'T1110.001' not found in database.
+** Wazuh-Logtest: WARNING: Mitre Technique ID 'T1021.004' not found in database.
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Sep 14 02:11:14 lab-web sshd[2105]: Failed password for root from 203.0.113.50 port 51142 ssh2'
+	timestamp: 'Sep 14 02:11:14'
+	hostname: 'lab-web'
+	program_name: 'sshd'
+
+**Phase 2: Completed decoding.
+	name: 'sshd'
+	parent: 'sshd'
+	dstuser: 'root'
+	srcip: '203.0.113.50'
+	srcport: '51142'
+
+**Phase 3: Completed filtering (rules).
+	id: '5760'
+	level: '5'
+	description: 'sshd: authentication failed.'
+	groups: '['syslog', 'sshd', 'authentication_failed']'
+	firedtimes: '2'
+	gdpr: '['IV_35.7.d', 'IV_32.2']'
+	gpg13: '['7.1']'
+	hipaa: '['164.312.b']'
+	mail: 'False'
+	nist_800_53: '['AU.14', 'AC.7']'
+	pci_dss: '['10.2.4', '10.2.5']'
+	tsc: '['CC6.1', 'CC6.8', 'CC7.2', 'CC7.3']'
+**Alert to be generated.
+
+
+** Wazuh-Logtest: WARNING: Mitre Technique ID 'T1110.001' not found in database.
+** Wazuh-Logtest: WARNING: Mitre Technique ID 'T1021.004' not found in database.
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Sep 14 02:11:27 lab-web sshd[2105]: Failed password for root from 203.0.113.50 port 51143 ssh2'
+	timestamp: 'Sep 14 02:11:27'
+	hostname: 'lab-web'
+	program_name: 'sshd'
+
+**Phase 2: Completed decoding.
+	name: 'sshd'
+	parent: 'sshd'
+	dstuser: 'root'
+	srcip: '203.0.113.50'
+	srcport: '51143'
+
+**Phase 3: Completed filtering (rules).
+	id: '5760'
+	level: '5'
+	description: 'sshd: authentication failed.'
+	groups: '['syslog', 'sshd', 'authentication_failed']'
+	firedtimes: '3'
+	gdpr: '['IV_35.7.d', 'IV_32.2']'
+	gpg13: '['7.1']'
+	hipaa: '['164.312.b']'
+	mail: 'False'
+	nist_800_53: '['AU.14', 'AC.7']'
+	pci_dss: '['10.2.4', '10.2.5']'
+	tsc: '['CC6.1', 'CC6.8', 'CC7.2', 'CC7.3']'
+**Alert to be generated.
+
+
+** Wazuh-Logtest: WARNING: Mitre Technique ID 'T1110.001' not found in database.
+** Wazuh-Logtest: WARNING: Mitre Technique ID 'T1021.004' not found in database.
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Sep 14 02:11:41 lab-web sshd[2105]: Failed password for root from 203.0.113.50 port 51144 ssh2'
+	timestamp: 'Sep 14 02:11:41'
+	hostname: 'lab-web'
+	program_name: 'sshd'
+
+**Phase 2: Completed decoding.
+	name: 'sshd'
+	parent: 'sshd'
+	dstuser: 'root'
+	srcip: '203.0.113.50'
+	srcport: '51144'
+
+**Phase 3: Completed filtering (rules).
+	id: '5760'
+	level: '5'
+	description: 'sshd: authentication failed.'
+	groups: '['syslog', 'sshd', 'authentication_failed']'
+	firedtimes: '4'
+	gdpr: '['IV_35.7.d', 'IV_32.2']'
+	gpg13: '['7.1']'
+	hipaa: '['164.312.b']'
+	mail: 'False'
+	nist_800_53: '['AU.14', 'AC.7']'
+	pci_dss: '['10.2.4', '10.2.5']'
+	tsc: '['CC6.1', 'CC6.8', 'CC7.2', 'CC7.3']'
+**Alert to be generated.
+
+
+** Wazuh-Logtest: WARNING: Mitre Technique ID 'T1110.001' not found in database.
+** Wazuh-Logtest: WARNING: Mitre Technique ID 'T1021.004' not found in database.
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Sep 14 02:11:55 lab-web sshd[2105]: Failed password for root from 203.0.113.50 port 51145 ssh2'
+	timestamp: 'Sep 14 02:11:55'
+	hostname: 'lab-web'
+	program_name: 'sshd'
+
+**Phase 2: Completed decoding.
+	name: 'sshd'
+	parent: 'sshd'
+	dstuser: 'root'
+	srcip: '203.0.113.50'
+	srcport: '51145'
+
+**Phase 3: Completed filtering (rules).
+	id: '5760'
+	level: '5'
+	description: 'sshd: authentication failed.'
+	groups: '['syslog', 'sshd', 'authentication_failed']'
+	firedtimes: '5'
+	gdpr: '['IV_35.7.d', 'IV_32.2']'
+	gpg13: '['7.1']'
+	hipaa: '['164.312.b']'
+	mail: 'False'
+	nist_800_53: '['AU.14', 'AC.7']'
+	pci_dss: '['10.2.4', '10.2.5']'
+	tsc: '['CC6.1', 'CC6.8', 'CC7.2', 'CC7.3']'
+**Alert to be generated.
+
+
+** Wazuh-Logtest: WARNING: Mitre Technique ID 'T1110.001' not found in database.
+** Wazuh-Logtest: WARNING: Mitre Technique ID 'T1021.004' not found in database.
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Sep 14 02:12:09 lab-web sshd[2105]: Failed password for root from 203.0.113.50 port 51146 ssh2'
+	timestamp: 'Sep 14 02:12:09'
+	hostname: 'lab-web'
+	program_name: 'sshd'
+
+**Phase 2: Completed decoding.
+	name: 'sshd'
+	parent: 'sshd'
+	dstuser: 'root'
+	srcip: '203.0.113.50'
+	srcport: '51146'
+
+**Phase 3: Completed filtering (rules).
+	id: '5760'
+	level: '5'
+	description: 'sshd: authentication failed.'
+	groups: '['syslog', 'sshd', 'authentication_failed']'
+	firedtimes: '6'
+	gdpr: '['IV_35.7.d', 'IV_32.2']'
+	gpg13: '['7.1']'
+	hipaa: '['164.312.b']'
+	mail: 'False'
+	nist_800_53: '['AU.14', 'AC.7']'
+	pci_dss: '['10.2.4', '10.2.5']'
+	tsc: '['CC6.1', 'CC6.8', 'CC7.2', 'CC7.3']'
+**Alert to be generated.
+
+
+** Wazuh-Logtest: WARNING: Mitre Technique ID 'T1110.001' not found in database.
+** Wazuh-Logtest: WARNING: Mitre Technique ID 'T1021.004' not found in database.
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Sep 14 02:12:23 lab-web sshd[2105]: Failed password for root from 203.0.113.50 port 51147 ssh2'
+	timestamp: 'Sep 14 02:12:23'
+	hostname: 'lab-web'
+	program_name: 'sshd'
+
+**Phase 2: Completed decoding.
+	name: 'sshd'
+	parent: 'sshd'
+	dstuser: 'root'
+	srcip: '203.0.113.50'
+	srcport: '51147'
+
+**Phase 3: Completed filtering (rules).
+	id: '5760'
+	level: '5'
+	description: 'sshd: authentication failed.'
+	groups: '['syslog', 'sshd', 'authentication_failed']'
+	firedtimes: '7'
+	gdpr: '['IV_35.7.d', 'IV_32.2']'
+	gpg13: '['7.1']'
+	hipaa: '['164.312.b']'
+	mail: 'False'
+	nist_800_53: '['AU.14', 'AC.7']'
+	pci_dss: '['10.2.4', '10.2.5']'
+	tsc: '['CC6.1', 'CC6.8', 'CC7.2', 'CC7.3']'
+**Alert to be generated.
+
+
+** Wazuh-Logtest: WARNING: Mitre Technique ID 'T1110' not found in database.
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Sep 14 02:12:38 lab-web sshd[2105]: Failed password for root from 203.0.113.50 port 51148 ssh2'
+	timestamp: 'Sep 14 02:12:38'
+	hostname: 'lab-web'
+	program_name: 'sshd'
+
+**Phase 2: Completed decoding.
+	name: 'sshd'
+	parent: 'sshd'
+	dstuser: 'root'
+	srcip: '203.0.113.50'
+	srcport: '51148'
+
+**Phase 3: Completed filtering (rules).
+	id: '5763'
+	level: '10'
+	description: 'sshd: brute force trying to get access to the system. Authentication failed.'
+	groups: '['syslog', 'sshd', 'authentication_failures']'
+	firedtimes: '1'
+	frequency: '8'
+	gdpr: '['IV_35.7.d', 'IV_32.2']'
+	hipaa: '['164.312.b']'
+	mail: 'False'
+	nist_800_53: '['SI.4', 'AU.14', 'AC.7']'
+	pci_dss: '['11.4', '10.2.4', '10.2.5']'
+	tsc: '['CC6.1', 'CC6.8', 'CC7.2', 'CC7.3']'
+**Alert to be generated.
+
+
+** Wazuh-Logtest: WARNING: Mitre Technique ID 'T1078' not found in database.
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Sep 14 02:13:20 lab-web sshd[2106]: Accepted password for root from 203.0.113.50 port 51150 ssh2'
+	timestamp: 'Sep 14 02:13:20'
+	hostname: 'lab-web'
+	program_name: 'sshd'
+
+**Phase 2: Completed decoding.
+	name: 'sshd'
+	parent: 'sshd'
+	dstuser: 'root'
+	srcip: '203.0.113.50'
+	srcport: '51150'
+
+**Phase 3: Completed filtering (rules).
+	id: '100101'
+	level: '13'
+	description: 'Successful SSH login after multiple failed logins from the same source (brute-force correlation)'
+	groups: '['local', 'syslog', 'sshd', 'authentication_success']'
+	firedtimes: '1'
+	frequency: '2'
+	mail: 'True'
+**Alert to be generated.
+
+
+** Wazuh-Logtest: WARNING: Mitre Technique ID 'T1136' not found in database.
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Sep 14 02:14:02 lab-web useradd[2210]: new user: name=backupsvc, UID=1001, GID=1001, home=/home/backupsvc, shell=/bin/bash'
+	timestamp: 'Sep 14 02:14:02'
+	hostname: 'lab-web'
+	program_name: 'useradd'
+
+**Phase 2: Completed decoding.
+	name: 'useradd'
+	parent: 'useradd'
+	dstuser: 'backupsvc'
+	gid: '1001'
+	home: '/home/backupsvc'
+	shell: '/bin/bash'
+	uid: '1001'
+
+**Phase 3: Completed filtering (rules).
+	id: '5902'
+	level: '8'
+	description: 'New user added to the system.'
+	groups: '['syslog', 'adduser']'
+	firedtimes: '1'
+	gdpr: '['IV_35.7.d', 'IV_32.2']'
+	gpg13: '['4.13']'
+	hipaa: '['164.312.b', '164.312.a.2.I', '164.312.a.2.II']'
+	mail: 'False'
+	nist_800_53: '['AU.14', 'AC.7', 'AC.2', 'IA.4']'
+	pci_dss: '['10.2.7', '10.2.5', '8.1.2']'
+	tsc: '['CC6.8', 'CC7.2', 'CC7.3']'
+**Alert to be generated.
+
+
+** Wazuh-Logtest: WARNING: Mitre Technique ID 'T1098' not found in database.
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Sep 14 02:14:48 lab-web usermod[2231]: add 'backupsvc' to group 'sudo''
+	timestamp: 'Sep 14 02:14:48'
+	hostname: 'lab-web'
+	program_name: 'usermod'
+
+**Phase 2: Completed decoding.
+	name: 'usermod'
+	dstuser: 'backupsvc'
+	group: 'sudo'
+
+**Phase 3: Completed filtering (rules).
+	id: '100103'
+	level: '9'
+	description: 'User added to sudo/wheel group (privilege escalation path)'
+	groups: '['local', 'syslog', 'sshd', 'user_modification']'
+	firedtimes: '1'
+	mail: 'False'
+**Alert to be generated.
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Sep 14 02:15:10 lab-web date=2026-09-14 time=02:15:10 logid=0000000013 type=traffic subtype=forward level=notice vd=root srcip=203.0.113.50 dstip=192.0.2.10 action=deny policyid=4 service=ssh'
+	timestamp: 'Sep 14 02:15:10'
+	hostname: 'lab-web'
+
+**Phase 2: Completed decoding.
+	name: 'fortigate-firewall-v6'
+	action: 'deny'
+	dstip: '192.0.2.10'
+	ip: '203.0.113.50'
+	level: 'notice'
+	logid: '0000000013'
+	policyid: '4'
+	service: 'ssh'
+	srcip: '203.0.113.50'
+	subtype: 'forward'
+	time: '02:15:10'
+	type: 'traffic'
+	vd: 'root'
+
+**Phase 3: Completed filtering (rules).
+	id: '81618'
+	level: '1'
+	description: 'Fortigate: Traffic to be aware of.'
+	groups: '['fortigate', 'syslog']'
+	firedtimes: '1'
+	gdpr: '['IV_35.7.d']'
+	hipaa: '['164.312.b']'
+	mail: 'False'
+	nist_800_53: '['AU.6']'
+	pci_dss: '['10.6.1']'
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Sep 14 02:15:12 lab-web date=2026-09-14 time=02:15:12 logid=0000000013 type=traffic subtype=forward level=notice vd=root srcip=203.0.113.50 dstip=192.0.2.10 action=deny policyid=4 service=ssh'
+	timestamp: 'Sep 14 02:15:12'
+	hostname: 'lab-web'
+
+**Phase 2: Completed decoding.
+	name: 'fortigate-firewall-v6'
+	action: 'deny'
+	dstip: '192.0.2.10'
+	ip: '203.0.113.50'
+	level: 'notice'
+	logid: '0000000013'
+	policyid: '4'
+	service: 'ssh'
+	srcip: '203.0.113.50'
+	subtype: 'forward'
+	time: '02:15:12'
+	type: 'traffic'
+	vd: 'root'
+
+**Phase 3: Completed filtering (rules).
+	id: '81618'
+	level: '1'
+	description: 'Fortigate: Traffic to be aware of.'
+	groups: '['fortigate', 'syslog']'
+	firedtimes: '2'
+	gdpr: '['IV_35.7.d']'
+	hipaa: '['164.312.b']'
+	mail: 'False'
+	nist_800_53: '['AU.6']'
+	pci_dss: '['10.6.1']'
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Sep 14 02:15:14 lab-web date=2026-09-14 time=02:15:14 logid=0000000013 type=traffic subtype=forward level=notice vd=root srcip=203.0.113.50 dstip=192.0.2.10 action=deny policyid=4 service=ssh'
+	timestamp: 'Sep 14 02:15:14'
+	hostname: 'lab-web'
+
+**Phase 2: Completed decoding.
+	name: 'fortigate-firewall-v6'
+	action: 'deny'
+	dstip: '192.0.2.10'
+	ip: '203.0.113.50'
+	level: 'notice'
+	logid: '0000000013'
+	policyid: '4'
+	service: 'ssh'
+	srcip: '203.0.113.50'
+	subtype: 'forward'
+	time: '02:15:14'
+	type: 'traffic'
+	vd: 'root'
+
+**Phase 3: Completed filtering (rules).
+	id: '81618'
+	level: '1'
+	description: 'Fortigate: Traffic to be aware of.'
+	groups: '['fortigate', 'syslog']'
+	firedtimes: '3'
+	gdpr: '['IV_35.7.d']'
+	hipaa: '['164.312.b']'
+	mail: 'False'
+	nist_800_53: '['AU.6']'
+	pci_dss: '['10.6.1']'
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Sep 14 02:15:16 lab-web date=2026-09-14 time=02:15:16 logid=0000000013 type=traffic subtype=forward level=notice vd=root srcip=203.0.113.50 dstip=192.0.2.10 action=deny policyid=4 service=ssh'
+	timestamp: 'Sep 14 02:15:16'
+	hostname: 'lab-web'
+
+**Phase 2: Completed decoding.
+	name: 'fortigate-firewall-v6'
+	action: 'deny'
+	dstip: '192.0.2.10'
+	ip: '203.0.113.50'
+	level: 'notice'
+	logid: '0000000013'
+	policyid: '4'
+	service: 'ssh'
+	srcip: '203.0.113.50'
+	subtype: 'forward'
+	time: '02:15:16'
+	type: 'traffic'
+	vd: 'root'
+
+**Phase 3: Completed filtering (rules).
+	id: '81618'
+	level: '1'
+	description: 'Fortigate: Traffic to be aware of.'
+	groups: '['fortigate', 'syslog']'
+	firedtimes: '4'
+	gdpr: '['IV_35.7.d']'
+	hipaa: '['164.312.b']'
+	mail: 'False'
+	nist_800_53: '['AU.6']'
+	pci_dss: '['10.6.1']'
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Sep 14 02:15:18 lab-web date=2026-09-14 time=02:15:18 logid=0000000013 type=traffic subtype=forward level=notice vd=root srcip=203.0.113.50 dstip=192.0.2.10 action=deny policyid=4 service=ssh'
+	timestamp: 'Sep 14 02:15:18'
+	hostname: 'lab-web'
+
+**Phase 2: Completed decoding.
+	name: 'fortigate-firewall-v6'
+	action: 'deny'
+	dstip: '192.0.2.10'
+	ip: '203.0.113.50'
+	level: 'notice'
+	logid: '0000000013'
+	policyid: '4'
+	service: 'ssh'
+	srcip: '203.0.113.50'
+	subtype: 'forward'
+	time: '02:15:18'
+	type: 'traffic'
+	vd: 'root'
+
+**Phase 3: Completed filtering (rules).
+	id: '81618'
+	level: '1'
+	description: 'Fortigate: Traffic to be aware of.'
+	groups: '['fortigate', 'syslog']'
+	firedtimes: '5'
+	gdpr: '['IV_35.7.d']'
+	hipaa: '['164.312.b']'
+	mail: 'False'
+	nist_800_53: '['AU.6']'
+	pci_dss: '['10.6.1']'
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Sep 14 02:15:20 lab-web date=2026-09-14 time=02:15:20 logid=0000000013 type=traffic subtype=forward level=notice vd=root srcip=203.0.113.50 dstip=192.0.2.10 action=deny policyid=4 service=ssh'
+	timestamp: 'Sep 14 02:15:20'
+	hostname: 'lab-web'
+
+**Phase 2: Completed decoding.
+	name: 'fortigate-firewall-v6'
+	action: 'deny'
+	dstip: '192.0.2.10'
+	ip: '203.0.113.50'
+	level: 'notice'
+	logid: '0000000013'
+	policyid: '4'
+	service: 'ssh'
+	srcip: '203.0.113.50'
+	subtype: 'forward'
+	time: '02:15:20'
+	type: 'traffic'
+	vd: 'root'
+
+**Phase 3: Completed filtering (rules).
+	id: '81618'
+	level: '1'
+	description: 'Fortigate: Traffic to be aware of.'
+	groups: '['fortigate', 'syslog']'
+	firedtimes: '6'
+	gdpr: '['IV_35.7.d']'
+	hipaa: '['164.312.b']'
+	mail: 'False'
+	nist_800_53: '['AU.6']'
+	pci_dss: '['10.6.1']'
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Sep 14 02:15:22 lab-web date=2026-09-14 time=02:15:22 logid=0000000013 type=traffic subtype=forward level=notice vd=root srcip=203.0.113.50 dstip=192.0.2.10 action=deny policyid=4 service=ssh'
+	timestamp: 'Sep 14 02:15:22'
+	hostname: 'lab-web'
+
+**Phase 2: Completed decoding.
+	name: 'fortigate-firewall-v6'
+	action: 'deny'
+	dstip: '192.0.2.10'
+	ip: '203.0.113.50'
+	level: 'notice'
+	logid: '0000000013'
+	policyid: '4'
+	service: 'ssh'
+	srcip: '203.0.113.50'
+	subtype: 'forward'
+	time: '02:15:22'
+	type: 'traffic'
+	vd: 'root'
+
+**Phase 3: Completed filtering (rules).
+	id: '81618'
+	level: '1'
+	description: 'Fortigate: Traffic to be aware of.'
+	groups: '['fortigate', 'syslog']'
+	firedtimes: '7'
+	gdpr: '['IV_35.7.d']'
+	hipaa: '['164.312.b']'
+	mail: 'False'
+	nist_800_53: '['AU.6']'
+	pci_dss: '['10.6.1']'
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Sep 14 02:15:24 lab-web date=2026-09-14 time=02:15:24 logid=0000000013 type=traffic subtype=forward level=notice vd=root srcip=203.0.113.50 dstip=192.0.2.10 action=deny policyid=4 service=ssh'
+	timestamp: 'Sep 14 02:15:24'
+	hostname: 'lab-web'
+
+**Phase 2: Completed decoding.
+	name: 'fortigate-firewall-v6'
+	action: 'deny'
+	dstip: '192.0.2.10'
+	ip: '203.0.113.50'
+	level: 'notice'
+	logid: '0000000013'
+	policyid: '4'
+	service: 'ssh'
+	srcip: '203.0.113.50'
+	subtype: 'forward'
+	time: '02:15:24'
+	type: 'traffic'
+	vd: 'root'
+
+**Phase 3: Completed filtering (rules).
+	id: '81618'
+	level: '1'
+	description: 'Fortigate: Traffic to be aware of.'
+	groups: '['fortigate', 'syslog']'
+	firedtimes: '8'
+	gdpr: '['IV_35.7.d']'
+	hipaa: '['164.312.b']'
+	mail: 'False'
+	nist_800_53: '['AU.6']'
+	pci_dss: '['10.6.1']'
+
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Sep 14 02:15:26 lab-web date=2026-09-14 time=02:15:26 logid=0000000013 type=traffic subtype=forward level=notice vd=root srcip=203.0.113.50 dstip=192.0.2.10 action=deny policyid=4 service=ssh'
+	timestamp: 'Sep 14 02:15:26'
+	hostname: 'lab-web'
+
+**Phase 2: Completed decoding.
+	name: 'fortigate-firewall-v6'
+	action: 'deny'
+	dstip: '192.0.2.10'
+	ip: '203.0.113.50'
+	level: 'notice'
+	logid: '0000000013'
+	policyid: '4'
+	service: 'ssh'
+	srcip: '203.0.113.50'
+	subtype: 'forward'
+	time: '02:15:26'
+	type: 'traffic'
+	vd: 'root'
+
+**Phase 3: Completed filtering (rules).
+	id: '81618'
+	level: '1'
+	description: 'Fortigate: Traffic to be aware of.'
+	groups: '['fortigate', 'syslog']'
+	firedtimes: '9'
+	gdpr: '['IV_35.7.d']'
+	hipaa: '['164.312.b']'
+	mail: 'False'
+	nist_800_53: '['AU.6']'
+	pci_dss: '['10.6.1']'
+
+
+** Wazuh-Logtest: WARNING: Mitre Technique ID 'T1071.001' not found in database.
+
+**Phase 1: Completed pre-decoding.
+	full event: 'Sep 14 02:15:28 lab-web date=2026-09-14 time=02:15:28 logid=0000000013 type=traffic subtype=forward level=notice vd=root srcip=203.0.113.50 dstip=192.0.2.10 action=deny policyid=4 service=ssh'
+	timestamp: 'Sep 14 02:15:28'
+	hostname: 'lab-web'
+
+**Phase 2: Completed decoding.
+	name: 'fortigate-firewall-v6'
+	action: 'deny'
+	dstip: '192.0.2.10'
+	ip: '203.0.113.50'
+	level: 'notice'
+	logid: '0000000013'
+	policyid: '4'
+	service: 'ssh'
+	srcip: '203.0.113.50'
+	subtype: 'forward'
+	time: '02:15:28'
+	type: 'traffic'
+	vd: 'root'
+
+**Phase 3: Completed filtering (rules).
+	id: '100104'
+	level: '10'
+	description: 'FortiGate deny burst: 10 or more deny events from one source in 60 seconds'
+	groups: '['local', 'syslog', 'sshd', 'firewall_deny']'
+	firedtimes: '1'
+	frequency: '10'
+	mail: 'False'
+**Alert to be generated.
+

@@ -1,4 +1,3 @@
-<?xml version="1.0" encoding="UTF-8"?>
 <!--
   siem-detection-lab — custom Wazuh rules (SYNTHETIC LAB RULES)
   Rule IDs 100100-100199 are the local custom range.
@@ -7,7 +6,7 @@
 -->
 <group name="local,syslog,sshd,">
   <rule id="100100" level="10" frequency="8" timeframe="120">
-    <if_matched_sid>5710</if_matched_sid>
+    <if_matched_sid>5716</if_matched_sid>
     <same_source_ip />
     <description>SSH brute force: 8+ failed logins from $(srcip) in 2 minutes</description>
     <mitre>
@@ -16,11 +15,12 @@
     <group>authentication_failures,</group>
   </rule>
 
-  <rule id="100101" level="12">
-    <if_matched_sid>100100</if_matched_sid>
-    <if_sid>5716</if_sid>
+  <rule id="100101" level="13" timeframe="300">
+    <if_group>authentication_success</if_group>
+    <if_matched_group>authentication_failures</if_matched_group>
+    <same_source_ip />
     <match>Accepted password</match>
-    <description>Successful SSH login from a source that previously triggered brute-force rule 100100</description>
+    <description>Successful SSH login after multiple failed logins from the same source (brute-force correlation)</description>
     <mitre>
       <id>T1078</id>
     </mitre>
@@ -28,7 +28,6 @@
   </rule>
 
   <rule id="100102" level="8">
-    <if_sid>5900</if_sid>
     <regex>new user|useradd</regex>
     <description>New local user created</description>
     <mitre>
@@ -38,8 +37,7 @@
   </rule>
 
   <rule id="100103" level="9">
-    <if_sid>5900</if_sid>
-    <regex>usermod.*(sudo|wheel)|added user .* to (sudo|wheel) group</regex>
+    <regex>to group 'sudo'|to group 'wheel'</regex>
     <description>User added to sudo/wheel group (privilege escalation path)</description>
     <mitre>
       <id>T1098</id>
@@ -48,7 +46,7 @@
   </rule>
 
   <rule id="100104" level="10" frequency="10" timeframe="60">
-    <if_sid>4000</if_sid>
+    <if_matched_sid>81618</if_matched_sid>
     <match>action=deny</match>
     <description>FortiGate deny burst: 10 or more deny events from one source in 60 seconds</description>
     <mitre>
