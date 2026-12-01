@@ -1,0 +1,33 @@
+# SYNTHETIC LOG — DO NOT USE REAL LOGS
+# This file replays ONE attack chain for lab validation only.
+# Attacker IP: 203.0.113.50 (RFC 5737 documentation range)
+# Target host: 192.0.2.10 (RFC 5737 documentation range)
+# Hostname: lab-web
+# Chain: SSH brute force (8x failed logins, rule 100100) -> successful
+# login (rule 100101) -> new user (rule 100102) -> sudo group change
+# (rule 100103) -> FortiGate deny burst (rule 100104)
+# Timestamps use syslog format with no year, matching the log line
+# shown in the portfolio. All 8 failed logins fall inside the
+# 120-second window of rule 100100; all 10 deny events fall inside
+# the 60-second window of rule 100104.
+Sep 14 02:11:07 lab-web sshd[2105]: Failed password for root from 203.0.113.50 port 51141 ssh2
+Sep 14 02:11:14 lab-web sshd[2105]: Failed password for root from 203.0.113.50 port 51142 ssh2
+Sep 14 02:11:27 lab-web sshd[2105]: Failed password for root from 203.0.113.50 port 51143 ssh2
+Sep 14 02:11:41 lab-web sshd[2105]: Failed password for root from 203.0.113.50 port 51144 ssh2
+Sep 14 02:11:55 lab-web sshd[2105]: Failed password for root from 203.0.113.50 port 51145 ssh2
+Sep 14 02:12:09 lab-web sshd[2105]: Failed password for root from 203.0.113.50 port 51146 ssh2
+Sep 14 02:12:23 lab-web sshd[2105]: Failed password for root from 203.0.113.50 port 51147 ssh2
+Sep 14 02:12:38 lab-web sshd[2105]: Failed password for root from 203.0.113.50 port 51148 ssh2
+Sep 14 02:13:20 lab-web sshd[2106]: Accepted password for root from 203.0.113.50 port 51150 ssh2
+Sep 14 02:14:02 lab-web useradd[2210]: new user: name=backupsvc, UID=1001, GID=1001, home=/home/backupsvc, shell=/bin/bash
+Sep 14 02:14:48 lab-web usermod[2231]: add 'backupsvc' to group 'sudo'
+Sep 14 02:15:10 lab-web fortigate: date=2026-09-14 time=02:15:10 srcip=203.0.113.50 dstip=192.0.2.10 action=deny policyid=4 service=ssh
+Sep 14 02:15:12 lab-web fortigate: date=2026-09-14 time=02:15:12 srcip=203.0.113.50 dstip=192.0.2.10 action=deny policyid=4 service=ssh
+Sep 14 02:15:14 lab-web fortigate: date=2026-09-14 time=02:15:14 srcip=203.0.113.50 dstip=192.0.2.10 action=deny policyid=4 service=ssh
+Sep 14 02:15:16 lab-web fortigate: date=2026-09-14 time=02:15:16 srcip=203.0.113.50 dstip=192.0.2.10 action=deny policyid=4 service=ssh
+Sep 14 02:15:18 lab-web fortigate: date=2026-09-14 time=02:15:18 srcip=203.0.113.50 dstip=192.0.2.10 action=deny policyid=4 service=ssh
+Sep 14 02:15:20 lab-web fortigate: date=2026-09-14 time=02:15:20 srcip=203.0.113.50 dstip=192.0.2.10 action=deny policyid=4 service=ssh
+Sep 14 02:15:22 lab-web fortigate: date=2026-09-14 time=02:15:22 srcip=203.0.113.50 dstip=192.0.2.10 action=deny policyid=4 service=ssh
+Sep 14 02:15:24 lab-web fortigate: date=2026-09-14 time=02:15:24 srcip=203.0.113.50 dstip=192.0.2.10 action=deny policyid=4 service=ssh
+Sep 14 02:15:26 lab-web fortigate: date=2026-09-14 time=02:15:26 srcip=203.0.113.50 dstip=192.0.2.10 action=deny policyid=4 service=ssh
+Sep 14 02:15:28 lab-web fortigate: date=2026-09-14 time=02:15:28 srcip=203.0.113.50 dstip=192.0.2.10 action=deny policyid=4 service=ssh
